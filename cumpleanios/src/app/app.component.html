@@ -1,0 +1,88 @@
+@if (!unlocked()) {
+  <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <h2 id="gate-title">✨ Antes de entrar… ✨</h2>
+      <p>Selecciona la fecha en que nos conocimos</p>
+
+      <input
+        type="date"
+        class="gate-date"
+        [value]="selectedDate()"
+        (change)="onDateChange($event)"
+        (keyup.enter)="validate()"
+      />
+
+      @if (gateError()) {
+        <p class="gate-error">{{ gateError() }}</p>
+      }
+
+      <button type="button" class="gate-btn" (click)="validate()">Entrar</button>
+    </div>
+  </div>
+} @else {
+  <main class="scene">
+    <!-- ⬇️ aquí va TODO tu HTML actual sin cambios ⬇️ -->
+    <div class="darkness"></div>
+
+    <header class="title">
+      <h1>¡Feliz Cumpleaños!</h1>
+      <p>Grace B. Ribadeneira Lopez mi poito de colores      
+      Hoy celebramos tu cumpleaños con alegría y magia ✨
+      Que todos tus deseos se hagan realidad 🎂
+      Disfruta de este día especial rodeada de amor y felicidad 💖</p>
+      <p>Da click sobre la varita</p>
+      <p class="counter">{{ litCount() }} / {{ total }} velas encendidas</p>
+    </header>
+
+    <section class="cake" aria-label="Pastel de cumpleaños">
+      <div class="candles">
+        @for (row of candleRows; track $index) {
+          <div class="row">
+            @for (i of row; track i) {
+              <div class="candle" [class.lit]="i < litCount()" [attr.data-color]="i % 4">
+                <span class="flame"></span>
+                <span class="wick"></span>
+                <span class="stick"></span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="layer frosting"><span class="drips"></span></div>
+      <div class="layer sponge"></div>
+      <div class="layer base"></div>
+      <div class="plate"></div>
+    </section>
+
+    @if (spell()) {
+      <div class="spell">{{ spell() }}</div>
+    }
+
+    @if (!done()) {
+      <button
+        type="button"
+        class="wand"
+        aria-label="Encender una vela"
+        (click)="light()"
+        [style.left.%]="wandX()"
+        [style.top.%]="wandY()"
+        [style.--angle]="wandAngle() + 'deg'"
+      >
+        <span class="handle"></span>
+        <span class="shaft"></span>
+        <span class="tip"></span>
+      </button>
+    }
+
+    @if (done()) {
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+          <h2>🎉 ¡Felices 34 añitos, Grace este detalle lo hice especial para ti, mi poito de colores de pelea, mi vaquera hermosa, mi ingeniera guia de confianza! 🎉</h2>
+          <img src="img/foto1.png" alt="Sorpresa de cumpleaños" />
+          <button type="button" class="again" (click)="reset()">Volver a empezar</button>
+        </div>
+      </div>
+    }
+  </main>
+}

@@ -1,0 +1,394 @@
+:host {
+  display: block;
+}
+
+.scene {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: #fff3d6;
+  background:
+    radial-gradient(circle at 50% 35%, #4a2a7a 0%, #24134a 45%, #0d0620 100%);
+}
+
+/* ---------- Oscuridad inicial (3 segundos) ---------- */
+.darkness {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 50;
+  pointer-events: none;
+  animation: lighten 3s ease-in forwards;
+}
+
+@keyframes lighten {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ---------- Título ---------- */
+.title {
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 18px rgba(255, 200, 90, 0.7);
+  }
+
+  .counter {
+    margin: 0.4rem 0 0;
+    font-size: 1.1rem;
+    opacity: 0.85;
+  }
+}
+
+/* ---------- Pastel ---------- */
+.cake {
+  position: relative;
+  width: min(92vw, 560px);
+  margin-top: 1rem;
+}
+
+.layer {
+  position: relative;
+  margin: 0 auto;
+  border-radius: 14px;
+}
+
+.frosting {
+  width: 100%;
+  height: 64px;
+  background: linear-gradient(#ffd1e6, #ff9ec7);
+  border-radius: 18px 18px 8px 8px;
+  z-index: 2;
+
+  .drips {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -14px;
+    height: 22px;
+    background:
+      radial-gradient(circle at 10px 0, #ff9ec7 11px, transparent 12px) 0 0 / 40px 22px repeat-x;
+  }
+}
+
+.sponge {
+  width: 94%;
+  height: 70px;
+  margin-top: -2px;
+  background: linear-gradient(#f4c27a, #d99a4e);
+}
+
+.base {
+  width: 100%;
+  height: 60px;
+  margin-top: -6px;
+  background: linear-gradient(#7a4426, #5a2f18);
+  border-radius: 8px 8px 18px 18px;
+}
+
+.plate {
+  width: 112%;
+  height: 16px;
+  margin: -4px -6% 0;
+  background: linear-gradient(#e9e9f2, #a9a9bd);
+  border-radius: 50%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Velas ---------- */
+.candles {
+  position: relative;
+  z-index: 3;
+  margin-bottom: -10px;
+  padding-top: 40px; 
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(6px, 2.4vw, 18px);
+  margin-top: -22px;
+
+  &:first-child { margin-top: 0; }
+}
+
+.candle {
+  position: relative;
+  width: 12px;
+  height: 46px;
+  flex: none;
+
+  .stick {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--c1, #fff) 0 6px,
+      var(--c2, #8fd3ff) 6px 12px
+    );
+    box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.2);
+  }
+
+  &[data-color='0'] { --c1: #fff; --c2: #8fd3ff; }
+  &[data-color='1'] { --c1: #fff; --c2: #ff9ec7; }
+  &[data-color='2'] { --c1: #fff; --c2: #ffe066; }
+  &[data-color='3'] { --c1: #fff; --c2: #b794f4; }
+
+  .wick {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 2px;
+    height: 8px;
+    margin-left: -1px;
+    background: #222;
+    z-index: 1;
+  }
+
+  .flame {
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    width: 14px;
+    height: 26px;
+    margin-left: -7px;
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: radial-gradient(ellipse at 50% 75%, #fff7c2 0%, #ffd23f 40%, #ff7a1a 80%, transparent 100%);
+    box-shadow: 0 0 14px 6px rgba(255, 170, 40, 0.6), 0 0 36px 14px rgba(255, 140, 0, 0.25);
+    transform-origin: 50% 100%;
+    opacity: 0;
+    transform: scale(0);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  &.lit .flame {
+    opacity: 1;
+    transform: scale(1);
+    animation: flicker 0.9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes flicker {
+  0%   { transform: scale(1, 1) rotate(-2deg); }
+  50%  { transform: scale(0.94, 1.08) rotate(2deg); }
+  100% { transform: scale(1.04, 0.96) rotate(-1deg); }
+}
+
+/* ---------- Varita mágica (botón) ---------- */
+.wand {
+  --angle: -35deg;
+  position: fixed;
+  z-index: 60; 
+  width: 190px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  transition:
+    left 1s cubic-bezier(0.45, 0, 0.25, 1),
+    top 1s cubic-bezier(0.45, 0, 0.25, 1),
+    transform 1s cubic-bezier(0.45, 0, 0.25, 1);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+
+  &:hover { filter: drop-shadow(0 0 10px #ffe9a8); }
+  &:focus-visible { outline: 2px dashed #ffe9a8; outline-offset: 6px; }
+
+  .handle {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 52px;
+    height: 22px;
+    border-radius: 12px 6px 6px 12px;
+    background: linear-gradient(#6b3d1e, #3a1d0a 55%, #5b3216);
+    box-shadow: inset 0 2px 2px rgba(255, 220, 160, 0.35);
+  }
+
+  /* anillos decorativos del mango */
+  .handle::before,
+  .handle::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #c9a24a;
+  }
+  .handle::before { left: 14px; }
+  .handle::after  { left: 30px; }
+
+  .shaft {
+    position: absolute;
+    left: 48px;
+    top: 9px;
+    right: 6px;
+    height: 8px;
+    background: linear-gradient(#7a4a26, #3f2010);
+    clip-path: polygon(0 0, 100% 35%, 100% 65%, 0 100%); 
+  }
+
+  .tip {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px 4px #fff3b0, 0 0 22px 10px rgba(255, 220, 90, 0.7);
+    animation: pulse 1s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  from { transform: scale(0.8); opacity: 0.8; }
+  to   { transform: scale(1.4); opacity: 1; }
+}
+
+/* ---------- Hechizo ---------- */
+.spell {
+  position: fixed;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-style: italic;
+  color: #ffe9a8;
+  text-shadow: 0 0 14px #ffb300;
+  animation: spell 0.9s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes spell {
+  from { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+  25%  { opacity: 1; }
+  to   { opacity: 0; transform: translate(-50%, -20px) scale(1.1); }
+}
+
+/* ---------- Sorpresa final ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(8, 3, 20, 0.85);
+  animation: fade 0.6s ease-out;
+}
+
+.modal-card {
+  max-width: min(94vw, 760px);
+  max-height: 94vh;
+  overflow: auto;
+  padding: 1.2rem;
+  text-align: center;
+  background: #1c0f3a;
+  border: 2px solid #c9a24a;
+  border-radius: 16px;
+  box-shadow: 0 0 40px rgba(255, 200, 90, 0.35);
+
+  h2 { margin: 0 0 1rem; font-size: clamp(1.2rem, 3.5vw, 1.8rem); }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .again {
+    margin-top: 1rem;
+    padding: 0.6rem 1.4rem;
+    font: inherit;
+    color: #1c0f3a;
+    background: #ffe9a8;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+
+    &:hover { background: #fff; }
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: radial-gradient(circle at 50% 30%, #2a1a4a, #0b0615 70%);
+}
+
+.gate-card {
+  width: min(92vw, 380px);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 215, 130, 0.5);
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 40px rgba(255, 200, 100, 0.25);
+}
+
+.gate-card h2 {
+  margin: 0 0 0.5rem;
+  color: #ffd782;
+}
+
+.gate-date {
+  width: 100%;
+  margin: 1rem 0 0.5rem;
+  padding: 0.7rem;
+  font-size: 1rem;
+  color: #222;
+  background: #fff;
+  border: 0;
+  border-radius: 10px;
+  color-scheme: light;
+}
+
+.gate-error {
+  margin: 0.4rem 0;
+  color: #ff9aa8;
+  font-size: 0.9rem;
+}
+
+.gate-btn {
+  margin-top: 0.8rem;
+  padding: 0.7rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2a1a4a;
+  background: #ffd782;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.gate-btn:hover {
+  filter: brightness(1.1);
+}
